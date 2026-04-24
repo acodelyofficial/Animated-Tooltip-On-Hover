@@ -1,0 +1,68 @@
+<!-- HTML -->
+<div class="container">
+  <button class="tooltip-btn">
+    Hover Me
+    <span class="tooltip-text">Hello from A-Codely 👋</span>
+  </button>
+</div>
+
+
+
+/* CSS */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f172a;
+  font-family: 'Tahoma', sans-serif;
+}
+.container {
+  text-align: center;
+}
+.tooltip-btn {
+  position: relative;
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.tooltip-text {
+  position: absolute;
+  min-width: 150px;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #38bdf8;
+  color: #0f172a;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 300ms ease;
+  white-space: nowrap;
+}
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #38bdf8 transparent transparent transparent;
+}
+.tooltip-btn:hover .tooltip-text {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+.tooltip-btn:hover {
+  background: #334155;
+}
